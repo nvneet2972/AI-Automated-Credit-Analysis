@@ -51,7 +51,7 @@ An applicant file of 25,000 personal loan requests was run through the decision 
 - **All 3,700 business owners got no match.** The personal loan is not open to them, and the file does not say what collateral they hold.
 - **Only personal and car loans were tested.** The file has no data for the other six products.
 
-Full results and assumptions: [docs/portfolio-run.md](docs/portfolio-run.md). The applicant file is not in this repo, because its source and licence are not confirmed. To run it again:
+Full results and assumptions: [docs/portfolio-run.md](docs/portfolio-run.md), and the **Portfolio results** page in the app. The applicant file is not in this repo, because its source and licence are not confirmed. To run it again:
 
 ```powershell
 npm run portfolio "C:\path\to\applicants.csv"

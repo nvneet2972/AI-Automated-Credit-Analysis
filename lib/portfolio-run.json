@@ -1,0 +1,327 @@
+{
+  "applicants": 25000,
+  "policy_version": "v2",
+  "as_of": "2027-01-01",
+  "outcomes": [
+    {
+      "label": "Offer",
+      "count": 1694
+    },
+    {
+      "label": "Refer to a credit officer",
+      "count": 4768
+    },
+    {
+      "label": "Need more data",
+      "count": 638
+    },
+    {
+      "label": "Decline",
+      "count": 14200
+    },
+    {
+      "label": "No matching product",
+      "count": 3700
+    }
+  ],
+  "sections": [
+    {
+      "title": "Outcomes",
+      "head": [
+        "Outcome",
+        "Applicants",
+        "Share",
+        "Defaulted in the file"
+      ],
+      "rows": [
+        [
+          "Offer",
+          "1,694",
+          "6.8%",
+          "0.2%"
+        ],
+        [
+          "Refer to a credit officer",
+          "4,768",
+          "19.1%",
+          "2.0%"
+        ],
+        [
+          "Need more data",
+          "638",
+          "2.6%",
+          "5.8%"
+        ],
+        [
+          "Decline",
+          "14,200",
+          "56.8%",
+          "7.9%"
+        ],
+        [
+          "No matching product",
+          "3,700",
+          "14.8%",
+          "7.4%"
+        ]
+      ],
+      "after": [
+        "Across all applicants, 6.1% defaulted. The engine never sees that column; it is used here only to check the decisions afterwards. Treat that check with care: if the file is computer-generated, its defaults were probably generated from the same credit scores the policy uses, so a good result here says little about real borrowers.",
+        "Of the 1,694 offers, 1,391 (82.1%) cover the full amount asked for, to the nearest ₹1,000 below. The rest are reduced to what the applicant can afford."
+      ]
+    },
+    {
+      "title": "Why applicants were referred or declined",
+      "head": [
+        "Outcome",
+        "Reason",
+        "Applicants"
+      ],
+      "rows": [
+        [
+          "Refer to a credit officer",
+          "Score 650–699",
+          "3,941"
+        ],
+        [
+          "Refer to a credit officer",
+          "Score below 650 (secured, so referred)",
+          "827"
+        ],
+        [
+          "Decline",
+          "Score below 650 (unsecured)",
+          "13,675"
+        ],
+        [
+          "Decline",
+          "Amount asked for, or affordable, is below the product minimum",
+          "3,008"
+        ]
+      ],
+      "after": [
+        "An applicant can have more than one reason."
+      ]
+    },
+    {
+      "title": "Products",
+      "head": [
+        "Product",
+        "Demo rate",
+        "Applicants tested",
+        "Offers",
+        "Median offer",
+        "Total offered"
+      ],
+      "rows": [
+        [
+          "Home loan",
+          "8.75%",
+          "0",
+          "0",
+          "–",
+          "–"
+        ],
+        [
+          "Loan against property",
+          "10.50%",
+          "0",
+          "0",
+          "–",
+          "–"
+        ],
+        [
+          "Personal loan",
+          "13.50%",
+          "21,300",
+          "1,590",
+          "₹1,23,000",
+          "₹22.9 crore"
+        ],
+        [
+          "Car loan",
+          "9.00%",
+          "2,141",
+          "104",
+          "₹1,67,500",
+          "₹2.0 crore"
+        ],
+        [
+          "Loan against FD",
+          "8.50%",
+          "0",
+          "0",
+          "–",
+          "–"
+        ],
+        [
+          "Business overdraft",
+          "13.50%",
+          "0",
+          "0",
+          "–",
+          "–"
+        ],
+        [
+          "Cash credit",
+          "10.50%",
+          "0",
+          "0",
+          "–",
+          "–"
+        ],
+        [
+          "Term loan (machinery)",
+          "10.75%",
+          "0",
+          "0",
+          "–",
+          "–"
+        ]
+      ],
+      "after": [
+        "The file is about personal loans, so it can only test the products with a number above zero in \"Applicants tested\"."
+      ]
+    },
+    {
+      "title": "By customer type",
+      "head": [
+        "Customer type",
+        "Applicants",
+        "Offer",
+        "Refer to a credit officer",
+        "Need more data",
+        "Decline",
+        "No matching product"
+      ],
+      "rows": [
+        [
+          "proprietor",
+          "3,700",
+          "0.0%",
+          "0.0%",
+          "0.0%",
+          "0.0%",
+          "100.0%"
+        ],
+        [
+          "salaried",
+          "17,552",
+          "8.1%",
+          "22.2%",
+          "3.1%",
+          "66.6%",
+          "0.0%"
+        ],
+        [
+          "self-employed",
+          "3,748",
+          "7.2%",
+          "23.2%",
+          "2.7%",
+          "66.8%",
+          "0.0%"
+        ]
+      ]
+    },
+    {
+      "title": "By credit score",
+      "head": [
+        "Score",
+        "Applicants",
+        "Defaulted in the file",
+        "Offer rate (of those assessed)"
+      ],
+      "rows": [
+        [
+          "300–649",
+          "17,529",
+          "8.4%",
+          "0.0%"
+        ],
+        [
+          "650–699",
+          "5,263",
+          "0.9%",
+          "0.0%"
+        ],
+        [
+          "700–749",
+          "1,878",
+          "0.5%",
+          "93.9%"
+        ],
+        [
+          "750 and above",
+          "330",
+          "0.0%",
+          "92.4%"
+        ]
+      ]
+    },
+    {
+      "title": "Late payments among offers",
+      "before": "The policy shows late payments on the insight sheet but has no rule that acts on them. This is how the offers split:",
+      "head": [
+        "Late payments in 12 months",
+        "Offers",
+        "Defaulted in the file"
+      ],
+      "rows": [
+        [
+          "0",
+          "1,018",
+          "0.4%"
+        ],
+        [
+          "1",
+          "547",
+          "0.0%"
+        ],
+        [
+          "2",
+          "111",
+          "0.0%"
+        ],
+        [
+          "3 or more",
+          "18",
+          "0.0%"
+        ]
+      ]
+    },
+    {
+      "title": "Offer rate by gender",
+      "before": "Gender is not an input to the engine. Shown as a fairness check, for applicants who could be assessed:",
+      "head": [
+        "Gender",
+        "Assessed",
+        "Offer rate"
+      ],
+      "rows": [
+        [
+          "Female",
+          "7,877",
+          "8.0%"
+        ],
+        [
+          "Male",
+          "12,378",
+          "8.3%"
+        ],
+        [
+          "Other",
+          "407",
+          "8.4%"
+        ]
+      ]
+    }
+  ],
+  "assumptions": [
+    "The stated income is treated as verified and steady for 12 months (salary credits for salaried applicants, the tax return for self-employed ones).",
+    "A blank existing EMI or enquiry count is treated as a missing bureau report, so the engine asks for more data.",
+    "For a vehicle purchase, the loan asked for is taken as 80% of the vehicle price. The file has no price.",
+    "\"Collateral provided: Yes\" does not say what the collateral is, so no property or FD loan is tested.",
+    "KYC is taken as passed, with no fraud, wilful-defaulter or 90-day-overdue flag. The file has no such columns."
+  ]
+}

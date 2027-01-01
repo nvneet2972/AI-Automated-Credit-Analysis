@@ -14,7 +14,7 @@ test.describe("signed out", () => {
   test.use({ storageState: { cookies: [], origins: [] } });
 
   test("every screen sends a signed-out visitor to sign in, and back after", async ({ page }) => {
-    for (const path of ["/", "/queue", "/compliance"]) {
+    for (const path of ["/", "/queue", "/compliance", "/portfolio"]) {
       await page.goto(path);
       await expect(page).toHaveURL(/\/login(\?|$)/);
     }
@@ -69,4 +69,12 @@ test("a signed-in account sees who it is and can sign out", async ({ page }) => 
   await expect(page.getByRole("heading", { level: 1, name: "Cases" })).toBeVisible();
   await expect(page.getByText("E2E test account")).toBeVisible();
   await expect(page.getByRole("button", { name: "Sign out" })).toBeVisible();
+});
+
+test("the portfolio results page shows the published totals", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Portfolio results" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: /^Portfolio results/ })).toBeVisible();
+  await expect(page.getByRole("row", { name: /^Decline 14,200 56\.8%/ })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2 })).toHaveCount(8);
 });

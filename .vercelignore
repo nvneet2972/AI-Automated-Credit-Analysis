@@ -14,3 +14,6 @@ playwright-report
 supabase/.temp
 supabase/.branches
 *.log
+
+# Per-applicant results of npm run portfolio
+portfolio-output

@@ -29,6 +29,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
               <Link href="/">Cases</Link>
               <Link href="/queue">Referral queue</Link>
               <Link href="/compliance">Compliance metrics</Link>
+              <Link href="/portfolio">Portfolio results</Link>
             </nav>
           ) : null}
           <span className="topbar-meta">
