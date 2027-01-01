@@ -1,4 +1,4 @@
-# Need-first credit evaluation demo
+# AI Automated Credit Analysis
 
 A working demo of a credit process that starts with what the customer needs, not with the product they name. Each offer traces back through one chain: **need → consent → data → insight → rule → decision**.
 
