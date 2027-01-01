@@ -13,6 +13,7 @@
     "test:engine": "vitest run engine",
     "test:db": "vitest run supabase",
     "seed": "tsx scripts/seed.ts",
+    "portfolio": "tsx scripts/portfolio-run.ts",
     "invite": "tsx scripts/invite.ts",
     "set-db-url": "tsx scripts/set-vercel-db-url.ts",
     "eval:intake": "tsx evals/run-intake.ts",

@@ -20,3 +20,6 @@ playwright-report/
 e2e/.auth/
 .vercel
 .env*
+
+# Per-applicant results of npm run portfolio
+portfolio-output/
