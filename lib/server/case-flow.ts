@@ -17,7 +17,7 @@ import {
 } from "@/engine";
 import { fetchFromSource } from "@/sim/adapters";
 import { callRpc, type Actor, type SqlClient } from "./db";
-import { baselinePolicyFile, loadPolicy } from "./policy";
+import { loadBaselinePolicy, loadPolicy } from "./policy";
 
 // ---- reads -------------------------------------------------------------------
 
@@ -144,7 +144,7 @@ export async function lockRequirement(db: SqlClient, actor: Actor, requirementRo
   const lines = await needLinesOf(db, requirementRow);
   if (lines.length === 0) throw new Error(`requirement ${requirementRow} has no need lines`);
   const { customer_type } = await customerProfile(db, lines[0]!.case_id);
-  const policy = await loadPolicy(db, baselinePolicyFile().document.version);
+  const policy = await loadBaselinePolicy(db);
   const derivations = lines.map((row) => {
     const c = deriveCandidates(toDraftNeedLine(row), customer_type, policy);
     return { line_no: row.line_no, candidate_products: c.candidates, required_sources: c.requiredSources };
@@ -239,7 +239,7 @@ export async function evaluateNeedLine(
   opts: { policyVersion?: string; rerunOf?: string | null; asOf?: string; engineVersion?: string; fetchIds?: string[] } = {},
 ) {
   const line = await needLine(db, needLineId);
-  const policy = await loadPolicy(db, opts.policyVersion ?? baselinePolicyFile().document.version);
+  const policy = opts.policyVersion ? await loadPolicy(db, opts.policyVersion) : await loadBaselinePolicy(db);
   const profile = await customerProfile(db, line.case_id);
   // A re-run passes the fetches its baseline decision used, so only the policy differs.
   const fetches = await db.query<{ id: string; source: Source; fetched_at: Date | string; payload: unknown }>(

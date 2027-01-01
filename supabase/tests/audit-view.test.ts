@@ -69,13 +69,13 @@ describe("audit viewer read model (design screen 7)", () => {
     const decided = v.events.find((e) => e.eventType === "decision_recorded")!;
     expect(decided.summary).toContain("Baseline");
     expect(decided.summary).toContain("Car loan ₹6,00,000");
-    expect(decided.summary).toContain("policy v1");
+    expect(decided.summary).toContain("policy v2");
     expect(decision_id).toBeTruthy();
     expect(v.events.find((e) => e.eventType === "data_fetched")!.summary).toMatch(/line 1/);
 
     expect(v.check).toEqual({ status: "ok", chainLength: stored.length, message: "ok" });
     expect(v.policies).toEqual([
-      expect.objectContaining({ version: "v1", policyKind: "baseline", decisions: 1, lineNos: [1], basedOn: null, changes: [] }),
+      expect.objectContaining({ version: "v2", policyKind: "baseline", decisions: 1, lineNos: [1], basedOn: null, changes: [] }),
     ]);
   });
 
@@ -99,10 +99,10 @@ describe("audit viewer read model (design screen 7)", () => {
     const w = await runWhatIf(db, RM, caseId, line.id, { "T-FOIR-B2": 0.35 });
     const v = await view(caseId);
     expect(v.policies.map((p) => [p.version, p.policyKind])).toEqual([
-      ["v1", "baseline"],
+      ["v2", "baseline"],
       [w.policyVersion, "what_if"],
     ]);
-    expect(v.policies[1]).toMatchObject({ basedOn: "v1", decisions: 1, changes: [{ id: "T-FOIR-B2", from: 0.5, to: 0.35 }] });
+    expect(v.policies[1]).toMatchObject({ basedOn: "v2", decisions: 1, changes: [{ id: "T-FOIR-B2", from: 0.5, to: 0.35 }] });
     expect(v.events.map((e) => e.eventType).slice(-3)).toEqual(["policy_what_if_created", "insights_computed", "decision_recorded"]);
     expect(v.events.at(-1)!.summary).toMatch(/^What-if re-run/);
     expect(v.check.status).toBe("ok");

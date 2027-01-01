@@ -8,8 +8,8 @@ import {
   lock,
   needLineOf,
   needLinePayload,
-  POLICY_V1,
-  POLICY_V1_HASH,
+  BASELINE_DOC,
+  BASELINE_HASH,
   registerBaseline,
   runPersona,
   startSession,
@@ -34,7 +34,7 @@ const EXPECTED = {
 } as const;
 
 describe("personas through the database", () => {
-  test.each(PERSONA_IDS)("%s: the stored decision matches policy v1", async (id) => {
+  test.each(PERSONA_IDS)("%s: the stored decision matches policy v2", async (id) => {
     const run = await runPersona(db, RM, session, id);
     const [row] = await db.query<{
       outcome: string; offered_product: string | null; offered_amount: string | number | null; policy_kind: string;
@@ -59,16 +59,16 @@ describe("personas through the database", () => {
       rpc(db, "register_baseline_policy", {
         p_actor: "system:seeder",
         p_role: "seeder",
-        p_version: "v1",
+        p_version: "v2",
         p_label: "tampered",
-        p_document: POLICY_V1,
+        p_document: BASELINE_DOC,
         p_content_hash: "0".repeat(64),
       }),
     );
     expect(err).toMatch(/already registered with different content/);
-    const [row] = await db.query<{ content_hash: string }>("select content_hash from public.policies where version = 'v1'");
-    expect(row!.content_hash).toBe(POLICY_V1_HASH);
-    expect(await failure(rpc(db, "register_baseline_policy", { ...RM, p_version: "v2", p_label: "x", p_document: POLICY_V1, p_content_hash: "x" }))).toMatch(
+    const [row] = await db.query<{ content_hash: string }>("select content_hash from public.policies where version = 'v2'");
+    expect(row!.content_hash).toBe(BASELINE_HASH);
+    expect(await failure(rpc(db, "register_baseline_policy", { ...RM, p_version: "v99", p_label: "x", p_document: BASELINE_DOC, p_content_hash: "x" }))).toMatch(
       /only the seeding routine/,
     );
   });
@@ -142,16 +142,16 @@ describe("requirement versioning (eng review C3)", () => {
 describe("case-scoped what-if policies (D26)", () => {
   test("persona 1 at T-FOIR-B2 35%: stored as a what-if re-run, ₹5.22L, baseline untouched", async () => {
     const run = await runPersona(db, RM, session, "p1_salaried_car");
-    const doc = structuredClone(POLICY_V1);
+    const doc = structuredClone(BASELINE_DOC);
     doc.thresholds["T-FOIR-B2"] = { ...doc.thresholds["T-FOIR-B2"], value: 0.35, version: 2 };
     const version = await rpc<string>(db, "create_what_if_policy", {
       ...RM,
       p_case: run.caseId,
-      p_based_on: "v1",
+      p_based_on: "v2",
       p_document: doc,
       p_content_hash: "wi",
     });
-    expect(version).toMatch(/^v1-wi-/);
+    expect(version).toMatch(/^v2-wi-/);
     const r = await evaluate(db, RM, run.line, run.p, { policyVersion: version, rerunOf: run.decision_id });
     expect(r.decision.offered).toMatchObject({ amount: 522000 });
 
@@ -166,14 +166,14 @@ describe("case-scoped what-if policies (D26)", () => {
 
   test("a what-if may change threshold values only", async () => {
     const run = await runPersona(db, RM, session, "p1_salaried_car");
-    const base = { ...RM, p_case: run.caseId, p_based_on: "v1", p_content_hash: "x" };
-    const product = structuredClone(POLICY_V1);
+    const base = { ...RM, p_case: run.caseId, p_based_on: "v2", p_content_hash: "x" };
+    const product = structuredClone(BASELINE_DOC);
     product.products[0].rate_annual = 0.01;
     expect(await failure(rpc(db, "create_what_if_policy", { ...base, p_document: product }))).toMatch(/threshold values only/);
-    const label = structuredClone(POLICY_V1);
+    const label = structuredClone(BASELINE_DOC);
     label.thresholds["T-FOIR-B2"].why = "changed";
     expect(await failure(rpc(db, "create_what_if_policy", { ...base, p_document: label }))).toMatch(/value only/);
-    const commission = structuredClone(POLICY_V1);
+    const commission = structuredClone(BASELINE_DOC);
     commission.commission = 0.02;
     expect(await failure(rpc(db, "create_what_if_policy", { ...base, p_document: commission }))).toMatch(/threshold values only/);
   });
@@ -184,8 +184,8 @@ describe("case-scoped what-if policies (D26)", () => {
     const version = await rpc<string>(db, "create_what_if_policy", {
       ...RM,
       p_case: a.caseId,
-      p_based_on: "v1",
-      p_document: POLICY_V1,
+      p_based_on: "v2",
+      p_document: BASELINE_DOC,
       p_content_hash: "x",
     });
     expect(await failure(evaluate(db, RM, b.line, b.p, { policyVersion: version }))).toMatch(/belongs to another case/);

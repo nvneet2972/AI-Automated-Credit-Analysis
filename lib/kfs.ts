@@ -4,7 +4,7 @@
  * nothing about eligibility is recomputed. The product consent stores these
  * facts and their hash, so a "Yes" binds to exactly what the customer saw.
  *
- * Every rate and fee is a demo value from policy v1, not any bank's pricing.
+ * Every rate and fee is a demo value from the stored policy, not any bank's pricing.
  */
 import type { ProductEvaluation, ProductId, ProductSpec } from "@/engine";
 

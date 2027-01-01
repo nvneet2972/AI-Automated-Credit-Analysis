@@ -1,8 +1,8 @@
 /**
- * The baseline policy (v1) as the app reads it, and the what-if rules on
+ * The baseline policy (v2) as the app reads it, and the what-if rules on
  * top of it (D26: a what-if changes threshold values only).
  */
-import policyDoc from "@/policy/policy.v1.json";
+import policyDoc from "@/policy/policy.v2.json";
 import { parsePolicy, THRESHOLD_IDS, type InsightSheet, type Policy, type ThresholdId } from "@/engine";
 
 export const BASELINE: Policy = parsePolicy(policyDoc);

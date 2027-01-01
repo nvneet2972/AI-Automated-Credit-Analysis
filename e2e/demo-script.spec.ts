@@ -174,7 +174,7 @@ test("the 20-minute demo script runs end to end on a fresh demo run", async ({ p
     // The baseline decision is unchanged.
     await page.reload();
     await expect(decision).toHaveText("Decision: Offer (in-principle) · Car loan ₹6,00,000 · 60 months · EMI ₹12,456");
-    await expect(page.getByText(/under policy v1, decision/)).toBeVisible();
+    await expect(page.getByText(/under policy v2, decision/)).toBeVisible();
   });
 
   await test.step("12–17 · personas 2–6 at Step 6", async () => {

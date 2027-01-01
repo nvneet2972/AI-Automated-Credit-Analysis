@@ -12,8 +12,8 @@ import { rpc, type TestDb } from "./db";
 
 const BASELINE = baselinePolicyFile();
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export const POLICY_V1 = BASELINE.document as any;
-export const POLICY_V1_HASH = BASELINE.contentHash;
+export const BASELINE_DOC = BASELINE.document as any;
+export const BASELINE_HASH = BASELINE.contentHash;
 export { createHash };
 
 export type NeedLineRow = flow.NeedLineRow & { candidate_products: string[]; required_sources: string[] };
@@ -23,10 +23,10 @@ export async function registerBaseline(db: TestDb) {
   return rpc<string>(db, "register_baseline_policy", {
     p_actor: "system:seeder",
     p_role: "seeder",
-    p_version: POLICY_V1.version,
-    p_label: POLICY_V1.label,
-    p_document: POLICY_V1,
-    p_content_hash: POLICY_V1_HASH,
+    p_version: BASELINE_DOC.version,
+    p_label: BASELINE_DOC.label,
+    p_document: BASELINE_DOC,
+    p_content_hash: BASELINE_HASH,
   });
 }
 

@@ -17,7 +17,7 @@ describe("what-if re-runs on stored decisions (D26)", () => {
   test("persona 1: T-FOIR-B2 50% → 35% turns ₹6.0L into ₹5.22L, FOIR now binds", async () => {
     const { caseId, line } = await runPersona(db, RM, session, "p1_salaried_car");
     const w = await runWhatIf(db, RM, caseId, line.id, { "T-FOIR-B2": 0.35 });
-    expect(w.policyVersion).toMatch(new RegExp(`^v1-wi-${caseId.slice(0, 8)}-1$`));
+    expect(w.policyVersion).toMatch(new RegExp(`^v2-wi-${caseId.slice(0, 8)}-1$`));
     expect(w.changed).toEqual([expect.objectContaining({ id: "T-FOIR-B2", from: 0.5, to: 0.35, version: 2 })]);
     expect(w.rows).toContainEqual({ product: "Car loan", before: "Offer ₹6.0L", after: "Offer ₹5.22L", note: "FOIR limit now binds" });
     expect(w.outcome).toEqual({ before: "Offer (in-principle)", after: "Offer (in-principle)" });
@@ -74,7 +74,7 @@ describe("what-if re-runs on stored decisions (D26)", () => {
     const v = await loadDecideView(db, caseId);
     expect(v?.kind).toBe("ok");
     if (v?.kind !== "ok") return;
-    expect(v.dc.decision.policy_version).toBe("v1");
+    expect(v.dc.decision.policy_version).toBe("v2");
     expect(v.dc.verbatim).toBe("We want to buy a flat for 50 lakh, we have 12 lakh saved.");
     expect(v.dc.consents.map((c) => c.source).sort()).toEqual([...line.required_sources].sort());
     expect(v.whatIfs).toHaveLength(1);
@@ -82,7 +82,7 @@ describe("what-if re-runs on stored decisions (D26)", () => {
 
     // Steps 1–5 and the case list still show the baseline, never the what-if (D26).
     const cv = await loadCaseView(db, caseId);
-    expect(cv!.lines[0]!.sheet!.policy_version).toBe("v1");
+    expect(cv!.lines[0]!.sheet!.policy_version).toBe("v2");
     expect(cv!.lines[0]!.outcome).toBe(v.dc.decision.outcome);
     const item = (await listCases(db, session)).find((c) => c.id === caseId)!;
     expect(item.lines[0]).toMatchObject({ outcome: v.dc.decision.outcome, offered_amount: v.dc.decision.offered?.amount ?? null });

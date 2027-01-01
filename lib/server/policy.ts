@@ -1,7 +1,9 @@
 /**
- * The baseline policy (v1). Its row stores a SHA-256 of policy.v1.json's
- * bytes, checked at every seeding and app start (D26): if the file changed
- * without a new version, registration fails instead of silently drifting.
+ * The baseline policy (v2). Its row stores a SHA-256 of policy.v2.json's
+ * bytes, checked at every seeding, lock and evaluation (D26): if the file
+ * changed without a new version, registration fails instead of silently
+ * drifting. To change a value, add the next policy.vN.json; earlier files
+ * stay as the record of what past decisions were made under.
  */
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -9,7 +11,7 @@ import path from "node:path";
 import { parsePolicy, type Policy } from "@/engine";
 import { callRpc, SEEDER, type SqlClient } from "./db";
 
-const FILE = path.join(process.cwd(), "policy", "policy.v1.json");
+const FILE = path.join(process.cwd(), "policy", "policy.v2.json");
 
 export function baselinePolicyFile() {
   const bytes = readFileSync(FILE);
@@ -28,6 +30,11 @@ export async function ensureBaselinePolicy(db: SqlClient): Promise<string> {
     p_content_hash: contentHash,
   });
   return document.version;
+}
+
+/** The current baseline, registered first so cases opened under an earlier version can go on. */
+export async function loadBaselinePolicy(db: SqlClient): Promise<Policy> {
+  return loadPolicy(db, await ensureBaselinePolicy(db));
 }
 
 export async function loadPolicy(db: SqlClient, version: string): Promise<Policy> {

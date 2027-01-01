@@ -140,7 +140,7 @@ describe("the SOP's order, enforced by the database", () => {
       rpc(db, "record_evaluation", {
         ...RM,
         p_need_line: run.line.id,
-        p_policy_version: "v1",
+        p_policy_version: "v2",
         p_engine_version: "test",
         p_as_of: new Date().toISOString(),
         p_insight_sheet: {},

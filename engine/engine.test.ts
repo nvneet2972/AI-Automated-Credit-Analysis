@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import policyDoc from "@/policy/policy.v1.json";
+import policyDoc from "@/policy/policy.v2.json";
 import { deriveCandidates, evaluateCase, parsePolicy, type FetchInput, type Policy } from "@/engine";
 import { buildPersonas, type Persona, type PersonaId } from "@/sim/personas";
 import { annuityFactor, emiFor, loanFromEmi } from "./internal/money";
@@ -22,9 +22,9 @@ function run(p: Persona, opts: { policy?: unknown; asOf?: string; fetches?: Fetc
 
 function whatIf(change: (p: Policy) => void): Policy {
   const p = structuredClone(parsePolicy(policyDoc));
-  p.version = "v1-wi1";
+  p.version = "v2-wi1";
   p.kind = "what_if";
-  p.based_on_version = "v1";
+  p.based_on_version = "v2";
   change(p);
   return p;
 }
@@ -81,7 +81,7 @@ describe("candidates and required sources (fixed at lock)", () => {
   });
 });
 
-describe("persona decisions under policy v1 (exact rupees)", () => {
+describe("persona decisions under policy v2 (exact rupees)", () => {
   test("persona 1: car loan ₹6,00,000 over 60 months ranks first; personal loan second", () => {
     const r = run(personas.p1_salaried_car);
     expect(r.decision.outcome).toBe("offer");
@@ -105,7 +105,7 @@ describe("persona decisions under policy v1 (exact rupees)", () => {
     });
     const r = run(personas.p1_salaried_car, { policy });
     expect(r.decision.outcome).toBe("offer");
-    expect(r.decision.policy_version).toBe("v1-wi1");
+    expect(r.decision.policy_version).toBe("v2-wi1");
     expect(r.decision.offered).toMatchObject({ product_id: "car_loan", amount: 522_000 });
     expect(product(r, "car_loan").limits?.binding).toBe("foir");
     const foirReason = product(r, "car_loan").gates[2]?.reasons.find((x) => x.code === "FOIR_LIMIT");

@@ -1,0 +1,2 @@
+# The policy files are checked by a hash of their exact bytes (lib/server/policy.ts): never convert line endings.
+policy/*.json -text

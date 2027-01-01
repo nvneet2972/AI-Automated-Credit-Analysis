@@ -64,7 +64,7 @@ export function istDate(iso: string | null | undefined): string {
   return iso ? istDay.format(new Date(iso)) : "—";
 }
 
-/** Catalog product names, as in policy v1 (shared by server and client components). */
+/** Catalog product names, as in policy v2 (shared by server and client components). */
 export const PRODUCT_NAMES: Record<string, string> = {
   home_loan: "Home loan",
   lap: "Loan against property",

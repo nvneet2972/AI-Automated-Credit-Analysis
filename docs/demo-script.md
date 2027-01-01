@@ -1,10 +1,10 @@
 # Demo script: need-first credit evaluation (20 minutes)
 
-For a meeting with the credit head of a large private-sector Indian bank. Everything on screen is synthetic: six fictional personas, simulated KYC, consents, OTPs and data sources, and the SOP's starting thresholds (policy v1), which are not any bank's policy, products or pricing. Say so once at the start and point at the "Synthetic data" badge in the top bar.
+For a meeting with the credit head of a large private-sector Indian bank. Everything on screen is synthetic: six fictional personas, simulated KYC, consents, OTPs and data sources, and the SOP's starting thresholds (policy v2), which are not any bank's policy, products or pricing. Say so once at the start and point at the "Synthetic data" badge in the top bar.
 
 The one idea to land: **the customer's need is recorded and locked first, and every offer traces back to it**: need → consent → data → insight → rule → decision. The product the customer names is recorded, never decisive.
 
-Rupee figures below are what the app shows under policy v1. They are checked by the browser test (`npm run e2e`) on every run.
+Rupee figures below are what the app shows under policy v2. They are checked by the browser test (`npm run e2e`) on every run.
 
 ## Before the meeting
 
@@ -100,8 +100,8 @@ Foundation flag line: "The emergency buffer is 2 months, under 6. It is explaine
 | Click | Say | They see |
 |---|---|---|
 | Rail: **6 Match + decide** | "Now your policy, not the SOP's. Suppose your FOIR cap for this income band were 35%, not 50%." | The Step 6 screen again, decision unchanged. |
-| Policy panel: in **FOIR cap, income ₹50,000–₹1.5 lakh a month (T-FOIR-B2)** type **35** (it shows 50), then **Re-run as what-if** | "This saves a what-if policy version for this case only and re-runs the engine. No code change." | "Saved what-ifs (1)": "v1-wi-xxxxxxxx-1 · Offer (in-principle) → Offer (in-principle)"; "T-FOIR-B2: 50% → 35% (v2)"; **Car loan: Offer ₹6.0L → Offer ₹5.22L (FOIR limit now binds)**. |
-| Point at the decision box | "The decision on record is untouched. The what-if is its own version, linked to the original, and both are on the audit chain." | Still **Decision: Offer (in-principle) · Car loan ₹6,00,000 · 60 months · EMI ₹12,456**, "under policy v1". |
+| Policy panel: in **FOIR cap, income ₹50,000–₹1.5 lakh a month (T-FOIR-B2)** type **35** (it shows 50), then **Re-run as what-if** | "This saves a what-if policy version for this case only and re-runs the engine. No code change." | "Saved what-ifs (1)": "v2-wi-xxxxxxxx-1 · Offer (in-principle) → Offer (in-principle)"; "T-FOIR-B2: 50% → 35% (v2)"; **Car loan: Offer ₹6.0L → Offer ₹5.22L (FOIR limit now binds)**. |
+| Point at the decision box | "The decision on record is untouched. The what-if is its own version, linked to the original, and both are on the audit chain." | Still **Decision: Offer (in-principle) · Car loan ₹6,00,000 · 60 months · EMI ₹12,456**, "under policy v2". |
 
 The arithmetic, if asked: 35% × ₹82,400 − ₹18,000 = max EMI ₹10,840; over 60 months at 9% that supports about ₹5.22L, below the LTV limit of ₹6.40L, so FOIR binds.
 
@@ -121,7 +121,7 @@ From **Cases**, click **Step 6 →** in each row. About one minute each: the dec
 
 | Click | Say | They see |
 |---|---|---|
-| Cases → persona 1 → **Audit record** (in the breadcrumb) | "Every step you saw is an event on a hash chain, written by the database in the same transaction." | **Chain verified ✓ (N events)**. The event timeline includes "Out-of-order step refused" (the Try-it fetch), "Need locked", each "Consent granted" and "Data fetched", "Decision recorded" under v1, "What-if policy created" and its re-run, "Customer said yes" and "Case closed". "Policy versions used" lists v1 and the what-if. |
+| Cases → persona 1 → **Audit record** (in the breadcrumb) | "Every step you saw is an event on a hash chain, written by the database in the same transaction." | **Chain verified ✓ (N events)**. The event timeline includes "Out-of-order step refused" (the Try-it fetch), "Need locked", each "Consent granted" and "Data fetched", "Decision recorded" under v2, "What-if policy created" and its re-run, "Customer said yes" and "Case closed". "Policy versions used" lists v2 and the what-if. |
 | **Compliance metrics** (top bar) | "The SOP's monthly report, computed live from this run." | **Audit chain: Verified ✓**. **Bureau pulls without a borrowing need: 0 ✓** (target 0). Referral rate 33% (2 of 6 decided need lines). Override rate 0%. Consents by need type, purpose and source. |
 | Optional: **Referral queue** (top bar) | "What waits for a credit officer." | Under "Referred, no override requested": the doctor (persona 3) and the trader (persona 4). |
 
@@ -146,7 +146,7 @@ Likely questions and short answers:
 | A page says "This page could not be found" | The tab is from an archived run. Click **Cases** in the top bar and open the case again. |
 | The sign-in page appears mid-demo | The session ended (signed out elsewhere, or the account was removed from the invite list). Sign in again; the page you were on reopens. |
 | A button says "can't" or "switch role" | The role switcher moved. Set **Acting as** back to **Relationship manager**. |
-| What-if shows an error | The value must be a percent within the allowed range (type 35, not 0.35). Click **Reset to v1** and try again. |
+| What-if shows an error | The value must be a percent within the allowed range (type 35, not 0.35). Click **Reset to v2** and try again. |
 | Persona 1 got into a bad state mid-demo | Start a new demo run (about 5 seconds) and redo persona 1 with the guided form. |
 | Running late | Skip the print preview and the referral queue; open only personas 2, 3 and 6 at Step 6. |
 
